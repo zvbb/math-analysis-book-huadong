@@ -37,6 +37,23 @@
 \maketitle
 
 \begin{zremark}
+  多元函数在定义可微时，全增量$\Delta z = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0) = A \Delta x + B \Delta y + o(\phi)$。这里隐含了一个极限。
+\end{zremark}
+\begin{proof}
+  关键就在 $o(\rho)$ 这个记号上。$o(\rho)$ 不是某个具体的量，而是``比 $\rho$ 高阶的无穷小''这一类的统称，它的定义本身就是极限：
+  \[
+    o(\rho)\ \text{的含义是：}\ \lim_{\rho\to 0}\frac{o(\rho)}{\rho}=0,\quad \rho=\sqrt{(\Delta x)^2+(\Delta y)^2}
+  \]
+
+  所以严格写出来，可微的定义等价于：存在与 $\Delta x,\Delta y$ 无关的常数 $A,B$，使得
+  \[
+    \lim_{(\Delta x,\Delta y)\to(0,0)}\frac{f(x_0+\Delta x,\,y_0+\Delta y)-f(x_0,y_0)-(A\Delta x+B\Delta y)}{\sqrt{(\Delta x)^2+(\Delta y)^2}}=0
+  \]
+
+  这才是``可微''的完整极限形式。写成 $\Delta z=A\Delta x+B\Delta y+o(\rho)$ 只是把极限关系压缩进了渐近记号里，读的时候要自动补上``当 $\rho\to 0$ 时''。
+\end{proof}
+
+\begin{zremark}
   为什么（4）式可以代替（1）式，即（4）是如何满足定义1的。
 \end{zremark}
 
@@ -44,13 +61,13 @@
 
 按照定义，我们只需证明
 \begin{align*}
-  \lim\limits_{(\Delta x, \Delta y) \to (0, 0)} \frac{\alpha \Delta x + \beta \Delta y}{\rho} = 0 
+  \lim\limits_{(\Delta x, \Delta y) \to (0, 0)} \frac{\alpha \Delta x + \beta \Delta y}{\rho} = 0
 \end{align*}
 因为$(\Delta x, \Delta y) \to (0, 0)$，所以当$\Delta x, \Delta y$足够小时，
 \begin{align*}
   | \frac{\alpha \Delta x + \beta \Delta y}{\rho} |
-  & = \frac{|\alpha \Delta x + \beta \Delta y|}{\rho} \\
-  & \leq \frac{|\alpha \Delta x|  + |\beta \Delta y|}{\rho} \\
+   & = \frac{|\alpha \Delta x + \beta \Delta y|}{\rho}       \\
+   & \leq \frac{|\alpha \Delta x|  + |\beta \Delta y|}{\rho} \\
 \end{align*}
 因为
 \begin{align*}
@@ -59,14 +76,14 @@
 所以
 \begin{align*}
   \frac{|\alpha \Delta x|  + |\beta \Delta y|}{\rho}
-  & \leq \frac{|\alpha| \rho  + |\beta| \rho}{\rho} \\
-  & = |\alpha| + |\beta|
+   & \leq \frac{|\alpha| \rho  + |\beta| \rho}{\rho} \\
+   & = |\alpha| + |\beta|
 \end{align*}
 综上
 \begin{align*}
   \lim\limits_{(\Delta x, \Delta y) \to (0, 0)} \frac{\alpha \Delta x + \beta \Delta y}{\rho}
-  & \leq \lim\limits_{(\Delta x, \Delta y) \to (0, 0)} |\alpha| + |\beta| \\
-  & = 0
+   & \leq \lim\limits_{(\Delta x, \Delta y) \to (0, 0)} |\alpha| + |\beta| \\
+   & = 0
 \end{align*}
 故$\alpha \Delta x + \beta \Delta y = o(\rho)$，满足定义。
 

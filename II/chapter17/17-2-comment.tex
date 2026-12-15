@@ -37,20 +37,68 @@
 \maketitle
 
 \begin{zremark}
-  先抛出来一个问题：
-
-  复合函数求导，为什么可以按照，树状图的路径走？
+  函数$f(x, y)$具有连续的二阶偏导数，$P_0 = (x_0, y_0)$是内点，
+  令
+  \begin{align*}
+    \Phi(t) = f(x_0 + a t, y_0 + b t)
+  \end{align*}
+  那么，如何推出$\Phi(t)$具有二阶导数的？
 \end{zremark}
-\textbf{证明：}
 
-直接看定理17.5本身，不容易看出来原因，要从其证明过程入手。
+\begin{proof}
+  令：
+  \[
+    x(t)=x_0+at,\qquad y(t)=y_0+bt
+  \]
 
-改造一下$x$，设$x = \varphi(s)$
-于是在树状图中$x$将没有$t$的路径，这是因为$x$的微分表示将变为
-\begin{align}
-  \Delta = \frac{\partial x}{\partial x} \Delta s + \alpha_1 \Delta s
-\end{align}
-缺少了$\frac{\partial x}{\partial t}$部分。
+  1. 第一次求导：显然满足链式法则的条件，直接使用链式法则：
+  \[
+    \begin{aligned}
+      \Phi'(t)
+       & =f_x(x(t),y(t))x'(t)      \\
+       & \quad+f_y(x(t),y(t))y'(t) \\
+       & =af_x+bf_y
+    \end{aligned}
+  \]
+
+  所以，
+  \[
+    \Phi'(t)=af_x(x(t),y(t))+bf_y(x(t),y(t))
+  \]
+
+  2. 第二次求导：关键是，要说清为什么还能满足链式法则的条件：
+
+  有题设可知外函数\(f_x(x,y)\) 和 \(f_y(x,y)\) 可微，又因为内函数$x(t), y(t)$可微。
+  因此，第二次求导仍然满足链式法则的使用条件。
+
+  3. 再次使用链式法则
+  \[
+    \begin{aligned}
+      \Phi''(t)
+      ={} & a\left(f_{xx}x'(t)+f_{xy}y'(t)\right)  \\
+          & +b\left(f_{yx}x'(t)+f_{yy}y'(t)\right)
+    \end{aligned}
+  \]
+
+  代入 \(x'(t)=a\)、\(y'(t)=b\)，得到：
+  \[
+    \boxed{
+    \Phi''(t)
+    =a^2f_{xx}+abf_{xy}
+    +abf_{yx}+b^2f_{yy}
+    }
+  \]
+
+  核心逻辑总结
+
+  这里最关键的不是简单地说「连续二阶偏导数，所以可以使用两次链式法则」，而是要明确两次链式法则各自的条件：
+  \begin{itemize}
+    \item
+          第一次：连续的一阶偏导数保证 \(f(x,y)\) 可微。
+    \item
+          第二次：连续的二阶偏导数保证 \(f_x(x,y)\) 和 \(f_y(x,y)\) 可微。
+  \end{itemize}
+\end{proof}
 
 
 \end{document}
